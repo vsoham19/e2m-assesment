@@ -1,6 +1,8 @@
+import { normalizeApiBaseUrl, withApiBase } from './apiBase.js'
 import { USER_ID_HEADER, getOrCreateUserId } from './userId.js'
 
 const currentUserId = getOrCreateUserId()
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL)
 
 function withUserIdHeaders(extraHeaders) {
   const headers = new Headers(extraHeaders || {})
@@ -20,7 +22,10 @@ async function errorDetail(response, fallback) {
 
 async function request(url, options = {}) {
   const { headers: extraHeaders, ...rest } = options
-  const response = await fetch(url, { ...rest, headers: withUserIdHeaders(extraHeaders) })
+  const response = await fetch(withApiBase(url, API_BASE_URL), {
+    ...rest,
+    headers: withUserIdHeaders(extraHeaders),
+  })
   let body = null
   try {
     body = await response.json()
@@ -38,7 +43,9 @@ async function request(url, options = {}) {
 }
 
 export async function fetchAuthenticatedBlob(url) {
-  const response = await fetch(url, { headers: withUserIdHeaders() })
+  const response = await fetch(withApiBase(url, API_BASE_URL), {
+    headers: withUserIdHeaders(),
+  })
   if (!response.ok) {
     throw new Error(await errorDetail(response, 'Could not load the file. Please try again.'))
   }
@@ -152,7 +159,11 @@ export function saveRates(rates) {
 }
 
 export async function downloadDesignReport(photoId, designId) {
-  const response = await fetch(`/api/photos/${photoId}/designs/${designId}/report`, {
+  const reportUrl = withApiBase(
+    `/api/photos/${photoId}/designs/${designId}/report`,
+    API_BASE_URL,
+  )
+  const response = await fetch(reportUrl, {
     headers: withUserIdHeaders(),
   })
   if (!response.ok) {

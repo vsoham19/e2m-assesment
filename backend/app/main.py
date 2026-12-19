@@ -20,6 +20,7 @@ from .config import (
     STORAGE_DIR,
     TEXTURES_DIR,
     USAGE_PATH,
+    get_allowed_origins,
 )
 from .estimate import EstimationError, estimate_design
 from .images import UploadError, UploadRejected, process_upload
@@ -92,14 +93,30 @@ async def lifespan(_: FastAPI):
     yield
 
 
+LOCALHOST_ORIGIN_REGEX = r"https?://(localhost|127\.0\.0\.1)(:\d+)?"
+CORS_ALLOW_HEADERS = ["X-User-Id", "Content-Type", "Accept", "Authorization"]
+CORS_EXPOSE_HEADERS = ["Retry-After"]
+
+
+class EnvCORSMiddleware(CORSMiddleware):
+    """Use ALLOWED_ORIGINS when set, otherwise allow localhost dev origins."""
+
+    def is_allowed_origin(self, origin: str) -> bool:
+        origins = get_allowed_origins()
+        if origins:
+            return origin in origins
+        return super().is_allowed_origin(origin)
+
+
 app = FastAPI(title="House Renovation Prototype API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
-    CORSMiddleware,
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
+    EnvCORSMiddleware,
+    allow_origin_regex=LOCALHOST_ORIGIN_REGEX,
     allow_credentials=False,
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=CORS_ALLOW_HEADERS,
+    expose_headers=CORS_EXPOSE_HEADERS,
 )
 
 
