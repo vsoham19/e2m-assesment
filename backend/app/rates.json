@@ -1,0 +1,165 @@
+{
+  "version": 2,
+  "currency": "INR",
+  "label": "PLACEHOLDER rates for prototype use only - not real market prices",
+  "materials": {
+    "paint_warm_white": {
+      "category": "paint",
+      "coverage_m2_per_litre": 11,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 420,
+      "labour_per_sq_ft": 16
+    },
+    "paint_sand": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 460,
+      "labour_per_sq_ft": 18
+    },
+    "paint_sage": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 480,
+      "labour_per_sq_ft": 18
+    },
+    "paint_terracotta": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 520,
+      "labour_per_sq_ft": 20
+    },
+    "paint_blue_grey": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 450,
+      "labour_per_sq_ft": 18
+    },
+    "paint_charcoal": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 540,
+      "labour_per_sq_ft": 20
+    },
+    "paint_ivory": {
+      "category": "paint",
+      "coverage_m2_per_litre": 11,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 440,
+      "labour_per_sq_ft": 16
+    },
+    "paint_light_grey": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 430,
+      "labour_per_sq_ft": 17
+    },
+    "paint_beige": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 455,
+      "labour_per_sq_ft": 18
+    },
+    "paint_mustard": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 510,
+      "labour_per_sq_ft": 20
+    },
+    "paint_brick_red": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 530,
+      "labour_per_sq_ft": 20
+    },
+    "paint_navy_blue": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 560,
+      "labour_per_sq_ft": 20
+    },
+    "paint_olive_green": {
+      "category": "paint",
+      "coverage_m2_per_litre": 9,
+      "coats": 2,
+      "wastage": 0.12,
+      "price_per_litre": 500,
+      "labour_per_sq_ft": 19
+    },
+    "paint_peach": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 470,
+      "labour_per_sq_ft": 18
+    },
+    "paint_custom": {
+      "category": "paint",
+      "coverage_m2_per_litre": 10,
+      "coats": 2,
+      "wastage": 0.1,
+      "price_per_litre": 470,
+      "labour_per_sq_ft": 18
+    },
+    "texture_stone": {
+      "category": "area",
+      "wastage": 0.1,
+      "price_per_sq_ft": 180,
+      "labour_per_sq_ft": 65
+    },
+    "texture_tile": {
+      "category": "tile",
+      "tile_width_mm": 600,
+      "tile_height_mm": 600,
+      "wastage": 0.1,
+      "price_per_piece": 85,
+      "labour_per_sq_ft": 60
+    },
+    "texture_wood": {
+      "category": "area",
+      "wastage": 0.08,
+      "price_per_sq_ft": 220,
+      "labour_per_sq_ft": 70
+    },
+    "texture_brick": {
+      "category": "area",
+      "wastage": 0.1,
+      "price_per_sq_ft": 165,
+      "labour_per_sq_ft": 70
+    },
+    "texture_concrete": {
+      "category": "area",
+      "wastage": 0.08,
+      "price_per_sq_ft": 140,
+      "labour_per_sq_ft": 62
+    },
+    "texture_slate": {
+      "category": "area",
+      "wastage": 0.1,
+      "price_per_sq_ft": 210,
+      "labour_per_sq_ft": 75
+    }
+  }
+}
