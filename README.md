@@ -1,5 +1,6 @@
 # e2m-assesment
 
+ Demo Link - https://drive.google.com/file/d/1FqErk3FuucPzf_aY4rArKFQQiWSkNzKg/view?usp=sharing
 AI house renovation planner: photo upload, quality check, scale, region outlining,
 material designs with before/after renders, estimates, PDF reports, plus optional
 region detection and a text design assistant.
